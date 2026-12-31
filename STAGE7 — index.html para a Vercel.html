@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="STAGE7 GROWTH — Desenvolvimento web, tráfego pago e IA/automações para negócios que querem vender mais: site que converte, campanhas que trazem clientes e agentes que atendem no WhatsApp. Atendimento online para todo o Brasil.">
+<meta property="og:title" content="STAGE7 GROWTH — Web, Tráfego Pago e IA">
+<meta property="og:description" content="Site que vende. Tráfego que traz. IA que atende. Desenvolvimento web, tráfego pago e automações para o seu negócio crescer.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<title>STAGE7 GROWTH — Desenvolvimento Web, Tráfego Pago e IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@70..100,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --bg2:#0a0a0a; --card:#111311; --card2:#161816;
+  --lime:#bfff00; --lime2:#b4ff00; --lime-dim:rgba(191,255,0,.14);
+  --ink:#f4f7ee; --muted:#c3c9b8; --faint:#9aa392;
+  --line:rgba(244,247,238,.12); --line-lime:rgba(191,255,0,.35);
+  --radius:18px; --header-h:72px;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--lime);color:#0a0f00}
+img,svg{display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:12px;top:12px;transform:translateY(-300%);background:var(--lime);color:#0a0f00;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px;z-index:300;transition:transform .2s ease}
+.skip:focus{transform:none}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+@media(min-width:900px){.wrap{width:min(1240px,100% - 96px)}}
+h1,h2,h3{margin:0;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+.display{font-stretch:78%;font-weight:850;text-transform:uppercase}
+.lime{color:var(--lime)}
+.kicker{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:2px;background:var(--lime);flex:none}
+.lead{color:var(--muted);font-size:1.08rem;max-width:56ch}
+section{position:relative;padding:clamp(72px,10vw,132px) 0}
+.sec-head{display:grid;gap:20px;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head h2{font-size:clamp(2.4rem,6.2vw,4.6rem)}
+@media(min-width:1000px){.sec-head{grid-template-columns:1.35fr .65fr;align-items:end}.sec-head .lead{justify-self:end;padding-bottom:10px}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:.98rem;letter-spacing:.02em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;text-align:center}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--lime);color:#0c1200;box-shadow:0 0 0 rgba(191,255,0,0)}
+.btn-primary:hover{background:#d4ff4d;transform:translateY(-2px);box-shadow:0 14px 38px -12px rgba(191,255,0,.55)}
+.btn-ghost{background:rgba(255,255,255,.03);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+.btn .arr{transition:transform .25s ease}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:100;transition:background .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(5,5,5,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.header-in{height:100%;display:flex;align-items:center;gap:28px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-stretch:76%;font-weight:850;font-size:1.32rem;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.logo b{color:var(--lime);font-weight:850}
+.logo span{font-weight:500;color:var(--muted)}
+nav.main{display:none;margin-left:auto;gap:6px}
+nav.main a{padding:12px 14px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:.92rem;font-weight:600;color:var(--muted);border-radius:999px;transition:color .2s,background .2s}
+nav.main a:hover{color:var(--lime);background:rgba(191,255,0,.07)}
+.header-cta{display:none;margin-left:auto}
+@media(min-width:1080px){nav.main{display:flex}.header-cta{display:inline-flex;margin-left:12px;min-height:46px;padding:10px 22px}}
+.burger{margin-left:auto;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.burger svg{width:24px;height:24px}
+@media(min-width:1080px){.burger{display:none}}
+.mobile-menu{position:fixed;inset:var(--header-h) 0 auto 0;z-index:99;background:rgba(7,8,7,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line-lime);padding:14px 20px 26px;display:none}
+.mobile-menu.open{display:block;animation:menuIn .25s ease}
+body.menu-open{overflow:hidden}
+body.menu-open header{background:rgba(7,8,7,.97);border-bottom-color:var(--line)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.mobile-menu a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:10px 6px;text-decoration:none;font-stretch:80%;font-weight:750;font-size:1.35rem;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.mobile-menu a small{font-family:var(--mono);font-size:.72rem;color:var(--lime);letter-spacing:.18em}
+.mobile-menu .btn{width:100%;margin-top:20px}
+@media(min-width:1080px){.mobile-menu{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;padding:calc(var(--header-h) + 56px) 0 84px;overflow:hidden;background:radial-gradient(900px 560px at 82% 8%,rgba(191,255,0,.13),transparent 62%),radial-gradient(700px 500px at -10% 90%,rgba(191,255,0,.06),transparent 60%),var(--bg)}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(244,247,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(244,247,238,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 30%,transparent 78%);pointer-events:none}
+.hero-seven{position:absolute;right:-4vw;top:6%;font-stretch:70%;font-weight:900;font-size:clamp(20rem,44vw,42rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(191,255,0,.14);pointer-events:none;user-select:none}
+.hero-in{position:relative;display:grid;gap:56px}
+.hero-copy{max-width:720px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-lime);background:rgba(191,255,0,.06);color:var(--lime);border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:28px}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(191,255,0,.5)}50%{box-shadow:0 0 0 7px rgba(191,255,0,0)}}
+.hero h1{font-size:clamp(3rem,9.4vw,6.9rem)}
+.hero h1 .row{display:block}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero-sub{margin-top:28px;color:var(--muted);font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:54ch}
+.hero-sub strong{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero-proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:.94rem}
+.hero-proof li{list-style:none;display:flex;align-items:center;gap:9px}
+.hero-proof ul{display:contents}
+.hero-proof svg{width:18px;height:18px;color:var(--lime);flex:none}
+/* console */
+.console-wrap{perspective:1200px}
+.console{background:linear-gradient(160deg,rgba(28,31,28,.92),rgba(13,14,13,.96));border:1px solid var(--line-lime);border-radius:22px;padding:22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 70px -30px rgba(191,255,0,.45);transform-style:preserve-3d}
+.console-top{display:flex;align-items:center;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.console-top i{width:11px;height:11px;border-radius:50%;background:#2c2f2c}
+.console-top i:first-child{background:var(--lime)}
+.console-top span{margin-left:10px;font-family:var(--mono);font-size:.76rem;color:var(--faint);letter-spacing:.08em}
+.console-top em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--lime);border:1px solid var(--line-lime);padding:4px 10px;border-radius:999px;letter-spacing:.14em}
+.flow{display:grid;gap:0;margin-top:8px}
+.flow-step{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;padding:17px 6px;border-bottom:1px dashed rgba(244,247,238,.1);opacity:.45;transition:opacity .45s ease,background .45s ease;border-radius:12px}
+.flow-step:last-child{border-bottom:0}
+.flow-step.active{opacity:1;background:rgba(191,255,0,.05)}
+.flow-ico{width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;color:var(--muted);transition:all .45s ease}
+.flow-step.active .flow-ico{background:var(--lime);color:#0c1200;border-color:var(--lime);box-shadow:0 10px 26px -8px rgba(191,255,0,.6)}
+.flow-ico svg{width:25px;height:25px}
+.flow-step h3{font-size:1.06rem;font-weight:750}
+.flow-step p{color:var(--muted);font-size:.92rem;line-height:1.45}
+.flow-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;text-align:right}
+.flow-step.active .flow-tag{color:var(--lime)}
+.console-foot{margin-top:16px;background:rgba(191,255,0,.07);border:1px solid var(--line-lime);border-radius:14px;padding:15px 18px;display:flex;gap:12px;align-items:center;font-size:.96rem}
+.console-foot svg{width:22px;height:22px;color:var(--lime);flex:none}
+.console-foot strong{color:var(--lime)}
+@media(min-width:1080px){
+  .hero-in{grid-template-columns:1.08fr .92fr;align-items:center;gap:40px}
+  .console-wrap{transform:translateY(26px)}
+}
+@media(max-width:560px){.hero-ctas .btn{width:100%}.flow-step{grid-template-columns:46px 1fr}.flow-tag{display:none}.flow-ico{width:46px;height:46px}}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track{animation-play-state:paused}
+.marquee-track span{display:flex;align-items:center;gap:26px;padding-right:26px;font-stretch:80%;font-weight:800;text-transform:uppercase;font-size:1.06rem;letter-spacing:.06em;white-space:nowrap;color:var(--muted)}
+.marquee-track b{color:var(--lime);font-weight:800}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- positioning ---------- */
+.pains{display:grid;gap:14px;margin-top:8px}
+.pain{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.pain svg{width:26px;height:26px;color:var(--lime);flex:none;margin-top:2px}
+.pain h3{font-size:1.08rem;font-weight:750;margin-bottom:4px}
+.pain p{color:var(--muted);font-size:.96rem}
+@media(min-width:900px){.pains{grid-template-columns:repeat(3,1fr)}.pain:nth-child(2){transform:translateY(22px)}}
+.position-note{margin-top:clamp(40px,6vw,64px);display:grid;gap:22px;background:linear-gradient(120deg,rgba(191,255,0,.1),rgba(191,255,0,.02) 55%);border:1px solid var(--line-lime);border-radius:24px;padding:clamp(28px,4.5vw,48px)}
+.position-note h3{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+.position-note p{color:var(--muted);max-width:62ch}
+.position-note p strong{color:var(--ink)}
+@media(min-width:900px){.position-note{grid-template-columns:1.1fr .9fr;align-items:center}.position-note .btn{justify-self:end}}
+
+/* ---------- services ---------- */
+#servicos{background:linear-gradient(180deg,var(--bg),var(--bg2) 18%,var(--bg2) 82%,var(--bg))}
+.pillar{border-top:1px solid var(--line);padding:clamp(40px,6vw,64px) 0;display:grid;gap:30px}
+.pillar:last-of-type{border-bottom:1px solid var(--line)}
+.pillar-num{font-family:var(--mono);color:var(--lime);font-size:.85rem;letter-spacing:.2em}
+.pillar h3{font-size:clamp(2rem,4.6vw,3.4rem);margin:10px 0 16px}
+.pillar .desc{color:var(--muted);max-width:52ch}
+.pillar .desc strong{color:var(--ink)}
+.pillar-cta{margin-top:26px}
+.pillar-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pillar-list li{display:flex;gap:14px;align-items:flex-start;padding:15px 4px;border-bottom:1px dashed rgba(244,247,238,.1)}
+.pillar-list li:last-child{border-bottom:0}
+.pillar-list svg{width:21px;height:21px;color:var(--lime);flex:none;margin-top:3px}
+.pillar-list b{display:block;font-weight:720}
+.pillar-list span{color:var(--muted);font-size:.94rem}
+@media(min-width:1000px){
+  .pillar{grid-template-columns:.92fr 1.08fr;gap:64px}
+  .pillar.flip .pillar-intro{order:2}
+  .pillar.flip .pillar-list{order:1}
+  .pillar-list{grid-template-columns:1fr 1fr;column-gap:36px}
+}
+
+/* ---------- IA ---------- */
+.ia{background:radial-gradient(800px 520px at 12% 0%,rgba(191,255,0,.1),transparent 60%),var(--bg);overflow:hidden}
+.ia-grid{display:grid;gap:52px}
+.scenarios{display:grid;gap:12px;margin-top:34px}
+.scenario{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;color:var(--ink);font-family:var(--font);cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;transition:border-color .25s,background .25s,transform .25s;min-height:56px;width:100%}
+.scenario:hover{border-color:var(--line-lime);transform:translateX(4px)}
+.scenario[aria-pressed="true"]{border-color:var(--lime);background:rgba(191,255,0,.06)}
+.scenario b{grid-column:1;grid-row:1;min-width:0;font-size:1.04rem;font-weight:750}
+.scenario span{grid-column:1;grid-row:2;min-width:0;color:var(--muted);font-size:.93rem;line-height:1.45}
+.scenario svg{grid-column:2;grid-row:1/3;width:22px;height:22px;color:var(--faint);transition:color .25s}
+.scenario[aria-pressed="true"] svg{color:var(--lime)}
+.phone{width:min(400px,100%);margin-inline:auto;background:#0b0d0b;border:1px solid var(--line-lime);border-radius:36px;padding:14px;box-shadow:0 44px 90px -34px rgba(0,0,0,.95),0 0 80px -36px rgba(191,255,0,.5)}
+.phone-screen{background:#101210;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;min-height:540px}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#171a17;border-bottom:1px solid var(--line)}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--lime);color:#0c1200;display:grid;place-items:center;font-stretch:72%;font-weight:900;font-size:1.05rem;flex:none}
+.chat-head b{display:block;line-height:1.2}
+.chat-head span{font-size:.82rem;color:var(--lime)}
+.chat-head .dots{margin-left:auto;color:var(--faint);font-size:1.2rem;letter-spacing:2px}
+.chat-body{flex:1;min-height:432px;padding:20px 16px;display:flex;flex-direction:column;gap:10px;background-image:radial-gradient(rgba(244,247,238,.05) 1px,transparent 1px);background-size:22px 22px}
+.msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:.94rem;line-height:1.5;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;white-space:pre-line}
+.msg.show{opacity:1;transform:none}
+.msg.in{align-self:flex-start;background:#1e221e;border-bottom-left-radius:5px}
+.msg.out{align-self:flex-end;background:#2c3d05;border:1px solid rgba(191,255,0,.28);border-bottom-right-radius:5px}
+.msg small{display:block;text-align:right;font-size:.68rem;color:var(--faint);margin-top:5px}
+.msg.out small{color:#b9cc8a}
+.typing{align-self:flex-start;background:#1e221e;border-radius:16px;border-bottom-left-radius:5px;padding:14px 16px;display:none;gap:5px}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.chat-foot{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;color:var(--faint);font-size:.88rem}
+.chat-foot .fake-input{flex:1;background:#1a1d1a;border:1px solid var(--line);border-radius:999px;padding:11px 16px}
+.chat-foot .send{width:44px;height:44px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:#0c1200;flex:none}
+.chat-foot .send svg{width:20px;height:20px}
+.ia-note{text-align:center;color:var(--faint);font-size:.86rem;margin-top:18px}
+.ia-uses{display:grid;gap:12px;margin-top:clamp(44px,6vw,64px)}
+.ia-use{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.ia-use svg{width:26px;height:26px;color:var(--lime);margin-bottom:12px}
+.ia-use h3{font-size:1.05rem;font-weight:750;margin-bottom:5px}
+.ia-use p{color:var(--muted);font-size:.94rem}
+@media(min-width:700px){.ia-uses{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.ia-grid{grid-template-columns:1.05fr .95fr;align-items:center}.ia-uses{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- aplicações ---------- */
+.apps{display:grid;gap:22px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;transition:border-color .3s ease,transform .3s ease}
+.app:hover{border-color:var(--line-lime);transform:translateY(-4px)}
+.app-visual{min-height:250px;border-radius:18px;background:radial-gradient(420px 240px at 50% 0%,rgba(191,255,0,.12),transparent 65%),#0c0e0c;border:1px solid var(--line);display:grid;place-items:center;padding:26px;margin-bottom:26px;overflow:hidden}
+.mock-phone{width:168px;background:#141614;border:1px solid rgba(244,247,238,.16);border-radius:22px;padding:16px 14px;box-shadow:0 26px 50px -20px rgba(0,0,0,.85);transform:rotate(-3deg)}
+.app:nth-child(2) .mock-phone{transform:rotate(2.5deg)}
+.mock-bar{display:flex;justify-content:space-between;margin-bottom:14px}
+.mock-bar span{width:34px;height:7px;border-radius:99px;background:rgba(244,247,238,.22)}
+.mock-bar span:last-child{width:18px;background:var(--lime)}
+.mock-title{height:14px;width:72%;border-radius:6px;background:rgba(244,247,238,.75);margin-bottom:14px}
+.mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.mock-grid i{height:52px;border-radius:11px;background:linear-gradient(150deg,rgba(191,255,0,.34),rgba(191,255,0,.06));border:1px solid rgba(191,255,0,.25)}
+.mock-grid i:nth-child(2){background:linear-gradient(150deg,rgba(244,247,238,.2),rgba(244,247,238,.04))}
+.mock-grid i:nth-child(3){background:linear-gradient(150deg,rgba(244,247,238,.16),rgba(244,247,238,.03))}
+.mock-row{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(244,247,238,.12)}
+.mock-row i{width:38px;height:38px;border-radius:11px;flex:none;background:linear-gradient(150deg,rgba(191,255,0,.4),rgba(191,255,0,.08))}
+.mock-row b{display:block;height:9px;width:86px;border-radius:5px;background:rgba(244,247,238,.7);margin-bottom:6px}
+.mock-row em{display:block;height:8px;width:52px;border-radius:5px;background:rgba(191,255,0,.65)}
+.mock-cta{margin-top:14px;background:var(--lime);color:#0c1200;font-weight:800;font-size:.78rem;text-align:center;border-radius:999px;padding:10px 8px}
+.mock-flow{display:grid;justify-items:center;gap:0;width:min(260px,100%)}
+.mock-node{width:100%;text-align:center;background:#171a17;border:1px solid var(--line);border-radius:14px;padding:15px 14px;font-size:.92rem;font-weight:650}
+.mock-node.lime-node{background:rgba(191,255,0,.1);border-color:var(--lime);color:var(--lime)}
+.mock-arrow{width:2px;height:30px;background:linear-gradient(var(--lime),rgba(191,255,0,.15));position:relative}
+.mock-arrow::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:rgba(191,255,0,.7);border-bottom:0}
+.app-tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.app h3{font-size:1.42rem;font-weight:780;margin-bottom:10px}
+.app p:last-child{color:var(--muted);font-size:.97rem}
+@media(min-width:1000px){.apps{grid-template-columns:repeat(3,1fr)}.app:nth-child(2){transform:translateY(30px)}.app:nth-child(2):hover{transform:translateY(26px)}}
+
+/* ---------- processo ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:step}
+.step{position:relative;padding:30px 0 30px 84px;border-bottom:1px dashed rgba(244,247,238,.12)}
+.step:last-child{border-bottom:0}
+.step::before{content:"";position:absolute;left:27px;top:78px;bottom:-6px;width:2px;background:linear-gradient(rgba(191,255,0,.55),rgba(191,255,0,.05))}
+.step:last-child::before{display:none}
+.step-num{position:absolute;left:0;top:26px;width:56px;height:56px;border-radius:50%;border:1px solid var(--line-lime);background:var(--card);color:var(--lime);display:grid;place-items:center;font-family:var(--mono);font-weight:600}
+.step h3{font-size:1.35rem;font-weight:780;margin-bottom:8px}
+.step p{color:var(--muted);max-width:44ch}
+@media(min-width:1000px){
+  .steps{grid-template-columns:repeat(4,1fr);gap:34px}
+  .step{padding:96px 0 0;border-bottom:0}
+  .step::before{left:64px;right:-30px;top:27px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,rgba(191,255,0,.55),rgba(191,255,0,.05))}
+  .step-num{top:0}
+}
+
+/* ---------- benefícios ---------- */
+.bento{display:grid;gap:16px}
+.bento-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;transition:border-color .3s ease}
+.bento-card:hover{border-color:var(--line-lime)}
+.bento-card.big{background:linear-gradient(140deg,rgba(191,255,0,.13),rgba(191,255,0,.02) 58%),var(--card);border-color:var(--line-lime)}
+.bento-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.bento-card h3{font-size:1.32rem;font-weight:780;margin-bottom:10px;line-height:1.15}
+.bento-card.big h3,.bento-card.wide h3{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.bento-card p:last-child{color:var(--muted)}
+@media(min-width:900px){
+  .bento{grid-template-columns:repeat(4,1fr)}
+  .bento-card.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px}
+  .bento-card.wide{grid-column:span 4}
+}
+
+/* ---------- FAQ ---------- */
+.faq-grid{display:grid;gap:48px}
+@media(min-width:1000px){.faq-grid{grid-template-columns:.85fr 1.15fr;gap:72px}}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:first-child{border-top:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;color:var(--ink);font-family:var(--font);font-size:1.1rem;font-weight:730;text-align:left;padding:24px 4px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;transition:color .2s}
+.faq-q:hover{color:var(--lime)}
+.faq-icon{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-lime);color:var(--lime);display:grid;place-items:center;font-size:1.25rem;font-weight:400;transition:transform .35s ease,background .35s ease}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--lime);color:#0c1200}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{color:var(--muted);padding:0 4px 26px;max-width:62ch}
+
+/* ---------- CTA final / footer ---------- */
+.final-cta{background:radial-gradient(820px 500px at 50% 110%,rgba(191,255,0,.16),transparent 62%),var(--bg2);overflow:hidden;text-align:center}
+.final-in{position:relative;max-width:920px}
+.final-cta h2{font-size:clamp(2.7rem,7.6vw,5.6rem);margin:20px 0 24px}
+.btn-big{min-height:62px;padding:17px 36px;font-size:1.05rem}
+.final-note{margin-top:30px;color:var(--faint);font-size:.94rem}
+footer{border-top:1px solid var(--line);background:#040404;padding:72px 0 34px}
+.footer-grid{display:grid;gap:44px;margin-bottom:56px}
+.footer-desc{color:var(--muted);margin-top:18px;max-width:36ch}
+footer h3{font-family:var(--mono);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:18px;font-weight:600}
+footer nav a,.footer-contact{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-weight:580;transition:color .2s}
+footer nav a:hover,.footer-contact:hover{color:var(--lime)}
+.footer-place{color:var(--faint);margin-top:14px;line-height:1.7}
+.footer-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;color:var(--faint);font-size:.92rem}
+.to-top{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-weight:650}
+.to-top:hover{color:var(--lime)}
+@media(min-width:900px){.footer-grid{grid-template-columns:1.5fr .8fr .8fr 1.1fr;gap:56px}}
+
+/* ---------- flutuante / reveal ---------- */
+.float-wa{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;align-items:center;gap:9px;background:var(--lime);color:#0c1200;font-weight:850;text-decoration:none;border-radius:999px;padding:15px 22px;min-height:54px;box-shadow:0 18px 42px -12px rgba(191,255,0,.55);display:none}
+.float-wa.show{display:inline-flex;animation:menuIn .35s ease}
+body.menu-open .float-wa{display:none}
+@media(max-width:640px){.float-wa{right:16px;width:56px;height:56px;min-height:56px;padding:0;justify-content:center;border-radius:50%}.float-wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.float-wa svg{width:22px;height:22px}
+.reveal{transform:translateY(28px);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.msg{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header id="header">
+  <div class="wrap header-in">
+    <a class="logo" href="#inicio" aria-label="STAGE7 GROWTH — início">Stage<b>7</b> <span>Growth</span></a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#ia">IA &amp; Automações</a>
+      <a href="#aplicacoes">Aplicações</a>
+      <a href="#processo">Processo</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20STAGE7%20GROWTH%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <nav aria-label="Menu">
+    <a href="#servicos">Serviços <small>01</small></a>
+    <a href="#ia">IA &amp; Automações <small>02</small></a>
+    <a href="#aplicacoes">Aplicações <small>03</small></a>
+    <a href="#processo">Processo <small>04</small></a>
+    <a href="#faq">FAQ <small>05</small></a>
+  </nav>
+  <a class="btn btn-primary" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20STAGE7%20GROWTH%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+</div>
+
+<main id="conteudo">
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-seven" aria-hidden="true">7</div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="hero-badge"><i aria-hidden="true"></i> Web · Tráfego Pago · IA</p>
+      <h1 class="display">
+        <span class="row">Site que <span class="lime">vende.</span></span>
+        <span class="row">Tráfego que <span class="outline">traz.</span></span>
+        <span class="row">IA que <span class="lime">atende.</span></span>
+      </h1>
+      <p class="hero-sub">A <strong>STAGE7 GROWTH</strong> constrói a estrutura digital completa do seu negócio: a página que converte, a campanha que coloca cliente na porta e o agente de IA que responde no WhatsApp <strong>antes que ele procure o concorrente</strong>.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20STAGE7%20GROWTH%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+          Quero um orçamento
+        </a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-proof">
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Atendimento direto, sem intermediário</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Online para todo o Brasil</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Escopo e prazo claros antes de começar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="console-wrap">
+      <div class="console" id="console" aria-label="Como os três pilares trabalham juntos">
+        <div class="console-top" aria-hidden="true"><i></i><i></i><i></i><span>sistema-de-vendas.stage7</span><em>AO VIVO</em></div>
+        <div class="flow" id="flow">
+          <div class="flow-step">
+            <div class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
+            <div><h3>Tráfego pago</h3><p>Google e Meta Ads colocam sua oferta na frente de quem já quer comprar.</p></div>
+            <span class="flow-tag">Atrai</span>
+          </div>
+          <div class="flow-step">
+            <div class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
+            <div><h3>Página que converte</h3><p>Site rápido e direto ao ponto, feito para transformar clique em conversa.</p></div>
+            <span class="flow-tag">Converte</span>
+          </div>
+          <div class="flow-step">
+            <div class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 20l1-5.4a8.5 8.5 0 1 1 17-3.1Z"/></svg></div>
+            <div><h3>IA no WhatsApp</h3><p>Agente responde na hora, qualifica o lead e entrega o cliente pronto para você fechar.</p></div>
+            <span class="flow-tag">Atende</span>
+          </div>
+          <div class="flow-step">
+            <div class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+            <div><h3>Você fecha a venda</h3><p>Sem perder lead por demora, sem depender de sorte no orgânico.</p></div>
+            <span class="flow-tag">Vende</span>
+          </div>
+        </div>
+        <div class="console-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 12.5H11L9.5 22 19 10.5h-6.5L13 2Z"/></svg>
+          <p>Um sistema só: <strong>atrair → converter → atender → vender.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Sites <b>✦</b></span><span>Landing pages <b>✦</b></span><span>Google Ads <b>✦</b></span><span>Meta Ads <b>✦</b></span><span>Agentes de IA <b>✦</b></span><span>Automação WhatsApp <b>✦</b></span><span>Lojas virtuais <b>✦</b></span><span>Catálogos digitais <b>✦</b></span><span>Cardápios digitais <b>✦</b></span>
+  </div>
+</div>
+
+<!-- ============ POSICIONAMENTO ============ -->
+<section id="posicionamento">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">O problema</p>
+        <h2 class="display" style="margin-top:18px">Cliente não falta.<br><span class="lime">Estrutura, sim.</span></h2>
+      </div>
+      <p class="lead">A maioria dos negócios perde venda em três pontos silenciosos — e nenhum deles se resolve com “postar mais”.</p>
+    </div>
+    <div class="pains">
+      <article class="pain reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6"/></svg>
+        <div><h3>Ninguém encontra você</h3><p>Sem campanha e sem presença profissional, seu negócio depende de indicação e do algoritmo — enquanto o concorrente aparece primeiro na busca e no feed.</p></div>
+      </article>
+      <article class="pain reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <div><h3>Quem chega, não fica</h3><p>Perfil confuso, link que não abre, catálogo em PDF velho. O cliente interessado desiste antes de chamar — e você nem fica sabendo.</p></div>
+      </article>
+      <article class="pain reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <div><h3>Quem chama, espera</h3><p>Mensagem respondida horas depois é venda perdida. Fora do horário comercial, então, o lead simplesmente vai embora.</p></div>
+      </article>
+    </div>
+    <div class="position-note reveal">
+      <div>
+        <h3 class="display">A STAGE7 fecha <span class="lime">os três vazamentos</span> de uma vez.</h3>
+        <p style="margin-top:16px">Desenvolvimento web, tráfego pago e IA não são três serviços soltos: são <strong>um sistema de vendas</strong>. A campanha traz, a página convence, o agente atende. Você cuida do negócio — a estrutura cuida do cliente.</p>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Quero%20entender%20como%20a%20STAGE7%20pode%20montar%20esse%20sistema%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero esse sistema <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">Serviços</p>
+        <h2 class="display" style="margin-top:18px">Três pilares.<br><span class="lime">Um objetivo: vender.</span></h2>
+      </div>
+      <p class="lead">Contrate um pilar ou o sistema completo. Cada frente é pensada para resolver um problema real da sua operação — não para encher relatório.</p>
+    </div>
+
+    <article class="pillar reveal">
+      <div class="pillar-intro">
+        <p class="pillar-num">PILAR 01 / WEB</p>
+        <h3 class="display">Desenvolvimento<br><span class="lime">Web</span></h3>
+        <p class="desc">Sua vitrine aberta 24 horas, rápida no celular e feita para um único trabalho: <strong>transformar visita em pedido de orçamento</strong>. Nada de site bonito que ninguém entende.</p>
+        <a class="btn btn-ghost pillar-cta" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20site%20%2F%20landing%20page%20com%20a%20STAGE7%20GROWTH." target="_blank" rel="noopener">Orçar meu site <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="pillar-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Sites profissionais</b><span>Presença que passa confiança antes da primeira conversa.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Landing pages de conversão</b><span>Página focada em uma oferta, um público e um botão: o seu WhatsApp.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Lojas virtuais e catálogos</b><span>Produtos organizados, pedido montado e enviado direto para o seu WhatsApp.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Cardápios digitais</b><span>Delivery sem taxa de marketplace comendo sua margem.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Sistemas e plataformas web</b><span>Ferramenta sob medida para o processo que hoje vive na planilha.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Manutenção e otimização</b><span>Velocidade, segurança e ajustes contínuos sem você se preocupar.</span></div></li>
+      </ul>
+    </article>
+
+    <article class="pillar flip reveal">
+      <div class="pillar-intro">
+        <p class="pillar-num">PILAR 02 / TRÁFEGO</p>
+        <h3 class="display">Tráfego<br><span class="lime">Pago</span></h3>
+        <p class="desc">Anúncio não é gasto, é <strong>compra de cliente</strong> — quando é gerido com método. Campanhas segmentadas para quem tem intenção de compra, com leitura de dados e otimização constante.</p>
+        <a class="btn btn-ghost pillar-cta" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20tr%C3%A1fego%20pago%20(Google%20%2F%20Meta%20Ads)%20com%20a%20STAGE7%20GROWTH." target="_blank" rel="noopener">Orçar minhas campanhas <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="pillar-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Google Ads</b><span>Apareça no momento exato em que o cliente procura o que você vende.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Meta Ads</b><span>Instagram e Facebook com segmentação por região, interesse e comportamento.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Captação de leads</b><span>Fluxo desenhado para gerar conversa qualificada, não só clique barato.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Remarketing</b><span>Quem visitou e não comprou volta a ver sua oferta até decidir.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Otimização contínua</b><span>Teste de criativo, público e verba guiado pelo custo por conversa.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Estratégia de crescimento</b><span>Plano de canais e orçamento compatível com o momento do seu negócio.</span></div></li>
+      </ul>
+    </article>
+
+    <article class="pillar reveal">
+      <div class="pillar-intro">
+        <p class="pillar-num">PILAR 03 / IA</p>
+        <h3 class="display">IA &amp;<br><span class="lime">Automações</span></h3>
+        <p class="desc">Um agente que <strong>responde em segundos, a qualquer hora</strong>, conhece seus produtos e entrega o lead qualificado. Menos tarefa manual, menos lead perdido, mais tempo para você vender.</p>
+        <a class="btn btn-ghost pillar-cta" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20IA%20%2F%20automa%C3%A7%C3%A3o%20para%20o%20meu%20neg%C3%B3cio%20com%20a%20STAGE7%20GROWTH." target="_blank" rel="noopener">Orçar minha automação <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="pillar-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Agentes de IA</b><span>Atendem, tiram dúvidas e conduzem a conversa com as regras do seu negócio.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Automação de WhatsApp</b><span>Resposta imediata, catálogo, orçamento e agendamento sem você no celular.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Qualificação de leads</b><span>O agente separa curioso de comprador antes de ocupar seu tempo.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Automação de processos</b><span>Publicação, cadastro, follow-up e tarefas repetitivas rodando sozinhas.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Integrações entre sistemas</b><span>Site, WhatsApp, planilha e CRM conversando sem retrabalho manual.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Soluções sob medida</b><span>Se o processo se repete todo dia, provavelmente dá para automatizar.</span></div></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ============ IA ============ -->
+<section class="ia" id="ia">
+  <div class="wrap">
+    <div class="ia-grid">
+      <div class="reveal">
+        <p class="kicker">Inteligência artificial</p>
+        <h2 class="display" style="font-size:clamp(2.4rem,6vw,4.4rem);margin-top:18px">Seu melhor atendente<br><span class="lime">não dorme.</span></h2>
+        <p class="lead" style="margin-top:22px">Enquanto você atende quem está na loja, o agente cuida de quem chamou no WhatsApp: responde, apresenta opções, coleta os dados e só te chama quando é hora de fechar. Toque em um cenário e veja como a conversa acontece:</p>
+        <div class="scenarios" role="group" aria-label="Cenários de atendimento com IA">
+          <button class="scenario" type="button" data-scenario="orcamento" aria-pressed="true">
+            <b>Pedido de orçamento</b>
+            <span>Cliente chega pelo anúncio e quer preço. O agente coleta o que importa antes de passar para você.</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button class="scenario" type="button" data-scenario="agendamento" aria-pressed="false">
+            <b>Agendamento fora do horário</b>
+            <span>22h47, loja fechada. O agente marca o horário e confirma — sem você abrir o celular.</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button class="scenario" type="button" data-scenario="pedido" aria-pressed="false">
+            <b>Pedido pelo cardápio</b>
+            <span>Cliente monta o pedido, o agente confirma itens, endereço e forma de pagamento.</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="chat-head">
+              <div class="avatar" aria-hidden="true">S7</div>
+              <div><b>Atendimento · sua empresa</b><span>online agora</span></div>
+              <span class="dots" aria-hidden="true">···</span>
+            </div>
+            <div class="chat-body" id="chatBody" aria-live="polite">
+              <div class="msg in show">Oi! Vi o anúncio de vocês. Quanto custa pra fazer um site pra minha loja?<small>14:02</small></div>
+              <div class="msg out show">Oi! Que bom que chamou 👋 Consigo te passar o orçamento certinho. Me conta rapidinho: sua loja vende o quê, e você quer só apresentar a empresa ou vender online também?<small>14:02 ✓✓</small></div>
+              <div class="msg in show">É loja de roupas. Queria mostrar as peças e a cliente pedir pelo WhatsApp mesmo<small>14:03</small></div>
+              <div class="msg out show">Perfeito — isso é um catálogo digital com pedido direto no seu WhatsApp. Já anotei tudo aqui e passei para o especialista com o seu contato. Ele te chama ainda hoje com a proposta completa, pode ser?<small>14:03 ✓✓</small></div>
+              <div class="msg in show">Pode sim, obrigada!<small>14:04</small></div>
+            </div>
+            <div class="chat-foot" aria-hidden="true">
+              <span class="fake-input">Mensagem</span>
+              <span class="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <p class="ia-note">Simulação ilustrativa. O agente real é treinado com os produtos, preços e regras do seu negócio.</p>
+      </div>
+    </div>
+
+    <div class="ia-uses">
+      <article class="ia-use reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 20l1-5.4a8.5 8.5 0 1 1 17-3.1Z"/></svg>
+        <h3>Atendimento 24/7</h3><p>Noite, fim de semana e feriado: nenhuma mensagem fica sem resposta.</p>
+      </article>
+      <article class="ia-use reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3Z"/></svg>
+        <h3>Lead qualificado</h3><p>Nome, necessidade, bairro e urgência coletados antes de chegar em você.</p>
+      </article>
+      <article class="ia-use reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 9a8 8 0 0 0-14.3-3.3L4 7.5M4 15a8 8 0 0 0 14.3 3.3L20 16.5"/></svg>
+        <h3>Processo no automático</h3><p>Follow-up, lembrete, publicação e cadastro sem depender de memória humana.</p>
+      </article>
+      <article class="ia-use reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+        <h3>Você no controle</h3><p>Regras claras, exceções seguradas e conversa transferida para humano quando precisa.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APLICAÇÕES ============ -->
+<section id="aplicacoes" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">Aplicações</p>
+        <h2 class="display" style="margin-top:18px">O que isso vira<br><span class="lime">no seu negócio</span></h2>
+      </div>
+      <p class="lead">Formatos que a STAGE7 constrói e adapta para cada operação — do catálogo da loja ao processo que roda sozinho.</p>
+    </div>
+    <div class="apps">
+      <article class="app reveal">
+        <div class="app-visual" aria-hidden="true">
+          <div class="mock-phone">
+            <div class="mock-bar"><span></span><span></span></div>
+            <div class="mock-title"></div>
+            <div class="mock-grid"><i></i><i></i><i></i><i></i></div>
+            <div class="mock-cta">Pedir no WhatsApp</div>
+          </div>
+        </div>
+        <p class="app-tag">Varejo &amp; moda</p>
+        <h3>Catálogo digital que vende</h3>
+        <p>Cliente navega, escolhe tamanho e cor, monta a sacola e o pedido chega pronto no seu WhatsApp — sem “manda foto aí” e sem preço desatualizado.</p>
+      </article>
+      <article class="app reveal">
+        <div class="app-visual" aria-hidden="true">
+          <div class="mock-phone">
+            <div class="mock-bar"><span></span><span></span></div>
+            <div class="mock-row"><i></i><div><b></b><em></em></div></div>
+            <div class="mock-row"><i></i><div><b></b><em></em></div></div>
+            <div class="mock-row"><i></i><div><b></b><em></em></div></div>
+            <div class="mock-cta">Finalizar pedido</div>
+          </div>
+        </div>
+        <p class="app-tag">Delivery &amp; restaurantes</p>
+        <h3>Cardápio digital próprio</h3>
+        <p>Pedido direto, sem comissão de marketplace. Adicionais, observações e taxa de entrega calculados na tela — sua equipe só prepara e entrega.</p>
+      </article>
+      <article class="app reveal">
+        <div class="app-visual" aria-hidden="true">
+          <div class="mock-flow">
+            <div class="mock-node">Mensagem recebida</div>
+            <div class="mock-arrow"></div>
+            <div class="mock-node lime-node">Agente de IA processa</div>
+            <div class="mock-arrow"></div>
+            <div class="mock-node">Publicado / registrado ✓</div>
+          </div>
+        </div>
+        <p class="app-tag">Operação &amp; conteúdo</p>
+        <h3>Automação de processos</h3>
+        <p>Publicação de conteúdo, cadastro de leads, respostas padrão e relatórios: o trabalho repetitivo roda com regra, conferência e recibo do que foi feito.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESSO ============ -->
+<section id="processo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">Como funciona</p>
+        <h2 class="display" style="margin-top:18px">Do diagnóstico<br><span class="lime">à escala</span></h2>
+      </div>
+      <p class="lead">Sem pacote engessado e sem promessa milagrosa: escopo, prazo e investimento definidos antes de qualquer trabalho começar.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Diagnóstico</h3>
+        <p>Conversa direta para entender seu negócio, seu cliente e onde a venda está vazando hoje.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">02</span>
+        <h3>Estratégia</h3>
+        <p>Proposta clara: o que será construído, em que prazo e com qual investimento. Sem letra miúda.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">03</span>
+        <h3>Execução</h3>
+        <p>Site, campanhas e automações no ar, com você acompanhando e aprovando cada entrega.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">04</span>
+        <h3>Otimização</h3>
+        <p>Leitura dos resultados e ajustes contínuos: o que funciona ganha verba, o que não funciona sai.</p>
+      </li>
+    </ol>
+    <div style="text-align:center;margin-top:clamp(44px,6vw,64px)" class="reveal">
+      <a class="btn btn-primary" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Quero%20come%C3%A7ar%20pelo%20diagn%C3%B3stico%20com%20a%20STAGE7%20GROWTH." target="_blank" rel="noopener">Começar pelo diagnóstico <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFÍCIOS ============ -->
+<section id="beneficios" style="background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2) 80%,var(--bg))">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">Por que a Stage7</p>
+        <h2 class="display" style="margin-top:18px">Um parceiro.<br><span class="lime">A estrutura inteira.</span></h2>
+      </div>
+      <p class="lead">Você não precisa contratar um programador, um gestor de tráfego e um especialista em IA que não se falam. Aqui, tudo nasce integrado.</p>
+    </div>
+    <div class="bento">
+      <article class="bento-card big reveal">
+        <p class="bento-k">Integração de verdade</p>
+        <h3 class="display">Anúncio, página e atendimento falando a mesma língua</h3>
+        <p>Quem faz a campanha conhece a página; quem faz a página conhece o agente. Resultado: mensagem coerente do primeiro clique até o fechamento — e nenhum lead caindo no vão entre fornecedores.</p>
+      </article>
+      <article class="bento-card reveal">
+        <p class="bento-k">Atendimento direto</p>
+        <h3>Você fala com quem executa</h3>
+        <p>Sem gerente de conta repassando recado. Decisão rápida, ajuste no mesmo dia.</p>
+      </article>
+      <article class="bento-card reveal">
+        <p class="bento-k">Sem promessa milagrosa</p>
+        <h3>Expectativa honesta</h3>
+        <p>Nada de “faturamento garantido”. Você sabe o que será feito, quanto custa e como o resultado será medido.</p>
+      </article>
+      <article class="bento-card reveal">
+        <p class="bento-k">Feito para o celular</p>
+        <h3>Mobile primeiro, sempre</h3>
+        <p>Seu cliente chega pelo Instagram e pelo WhatsApp. Tudo é desenhado e testado nessa tela primeiro.</p>
+      </article>
+      <article class="bento-card reveal">
+        <p class="bento-k">Todo o Brasil</p>
+        <h3>Online, de onde você estiver</h3>
+        <p>Base em Senhor do Bonfim-BA, atendimento 100% online para negócios de qualquer cidade.</p>
+      </article>
+      <article class="bento-card wide reveal">
+        <p class="bento-k">Comece pequeno, cresça com estrutura</p>
+        <h3 class="display">Um pilar hoje. <span class="lime">O sistema completo amanhã.</span></h3>
+        <p>Comece pela landing page, adicione tráfego quando estiver pronto e automatize o atendimento quando o volume pedir. Cada etapa já nasce preparada para a próxima.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <p class="kicker">Perguntas frequentes</p>
+      <h2 class="display" style="font-size:clamp(2.4rem,5.6vw,4.2rem);margin-top:18px">Antes de<br><span class="lime">chamar no WhatsApp</span></h2>
+      <p class="lead" style="margin-top:22px">Não achou sua dúvida? Chama direto — a resposta vem de quem vai executar o seu projeto.</p>
+      <a class="btn btn-ghost" style="margin-top:28px" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20servi%C3%A7os%20da%20STAGE7%20GROWTH." target="_blank" rel="noopener">Tirar dúvida no WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Preciso contratar os três pilares de uma vez?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Não. Você pode começar por um só — uma landing page, a gestão de campanhas ou a automação do WhatsApp. O diagnóstico indica por onde faz mais sentido começar no seu momento, e cada etapa já fica pronta para conectar com as próximas.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Quanto custa?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Depende do escopo: tamanho do site, verba de mídia, complexidade da automação. Por isso o orçamento é montado depois do diagnóstico, com escopo, prazo e investimento fechados antes de começar — sem surpresa no meio do caminho. Chame no WhatsApp e receba a proposta para o seu caso.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">A IA substitui meu atendimento humano?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Não — ela protege o seu tempo. O agente responde o repetitivo, coleta dados e qualifica; quando a conversa pede negociação, empatia ou decisão, ela é transferida para você com todo o contexto já organizado.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Vocês atendem minha cidade?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Sim. O atendimento é 100% online para todo o Brasil, com reuniões, aprovações e entregas remotas. A base da STAGE7 GROWTH fica em Senhor do Bonfim-BA.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Já tenho site / já anuncio. Dá para aproveitar?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Dá. No diagnóstico avaliamos o que já funciona e mantemos; corrigimos o que está vazando venda — página lenta, campanha mal segmentada, atendimento demorado — sem reconstruir o que não precisa.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Como começo?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Chame no WhatsApp (74) 98126-4470 contando o que você vende e qual é o maior gargalo hoje. A partir daí marcamos o diagnóstico e você recebe a proposta com escopo, prazo e investimento.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final-cta">
+  <div class="hero-seven" aria-hidden="true" style="top:-12%">7</div>
+  <div class="wrap final-in reveal">
+    <p class="kicker" style="justify-content:center">Próximo passo</p>
+    <h2 class="display">Seu concorrente<br>já está <span class="lime">anunciando.</span></h2>
+    <p class="lead" style="margin-inline:auto;text-align:center">A pergunta é se o cliente que ele atrai encontra você preparado — com página, campanha e atendimento funcionando juntos. Vamos montar a sua estrutura?</p>
+    <div class="hero-ctas" style="justify-content:center">
+      <a class="btn btn-primary btn-big" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20STAGE7%20GROWTH%20e%20quero%20um%20or%C3%A7amento%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+        Pedir orçamento no WhatsApp
+      </a>
+      <a class="btn btn-ghost btn-big" href="https://instagram.com/daniellcads" target="_blank" rel="noopener">Ver o Instagram</a>
+    </div>
+    <p class="final-note">Resposta direta, sem robô de vendas te empurrando pacote. Você conta o problema, a gente propõe o caminho.</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#inicio">Stage<b>7</b> <span>Growth</span></a>
+        <p class="footer-desc">Desenvolvimento web, tráfego pago e inteligência artificial para negócios que querem vender com estrutura — não com sorte.</p>
+      </div>
+      <nav aria-label="Serviços">
+        <h3>Serviços</h3>
+        <a href="#servicos">Desenvolvimento Web</a>
+        <a href="#servicos">Tráfego Pago</a>
+        <a href="#ia">IA &amp; Automações</a>
+        <a href="#aplicacoes">Aplicações</a>
+      </nav>
+      <nav aria-label="Navegação">
+        <h3>Navegação</h3>
+        <a href="#posicionamento">O problema</a>
+        <a href="#processo">Processo</a>
+        <a href="#beneficios">Por que a Stage7</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div>
+        <h3>Contato</h3>
+        <a class="footer-contact" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20STAGE7%20GROWTH." target="_blank" rel="noopener">WhatsApp · (74) 98126-4470</a>
+        <a class="footer-contact" href="https://instagram.com/daniellcads" target="_blank" rel="noopener">Instagram · @daniellcads</a>
+        <p class="footer-place">Senhor do Bonfim-BA<br>Atendimento online para todo o Brasil</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 STAGE7 GROWTH. Todos os direitos reservados.</p>
+      <a href="#inicio" class="to-top">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" id="floatWa" href="https://wa.me/5574981264470?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20STAGE7%20GROWTH%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+  <span>Orçamento</span>
+</a>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* header + botão flutuante */
+  var header = document.getElementById("header");
+  var floatWa = document.getElementById("floatWa");
+  var endVisible = false;
+  function updateChrome(){
+    var y = window.scrollY || 0;
+    header.classList.toggle("scrolled", y > 24);
+    floatWa.classList.toggle("show", y > 640 && !endVisible && !document.body.classList.contains("menu-open"));
+  }
+  var scrollTicking = false;
+  window.addEventListener("scroll", function(){
+    if(!scrollTicking){
+      scrollTicking = true;
+      requestAnimationFrame(function(){ scrollTicking = false; updateChrome(); });
+    }
+  }, {passive:true});
+  updateChrome();
+  if("IntersectionObserver" in window){
+    var endState = new Map();
+    var endIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ endState.set(en.target, en.isIntersecting); });
+      endVisible = Array.from(endState.values()).some(Boolean);
+      updateChrome();
+    }, {rootMargin:"0px 0px -80px 0px"});
+    document.querySelectorAll(".final-cta, footer").forEach(function(el){ endIo.observe(el); });
+  }
+
+  /* menu mobile */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  function setMenu(open){
+    menu.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    updateChrome();
+  }
+  burger.addEventListener("click", function(){
+    setMenu(!menu.classList.contains("open"));
+  });
+  menu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ setMenu(false); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && menu.classList.contains("open")){ setMenu(false); burger.focus(); }
+  });
+  document.addEventListener("click", function(e){
+    if(menu.classList.contains("open") && !menu.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+  });
+  window.addEventListener("resize", function(){
+    if(window.innerWidth >= 1080 && menu.classList.contains("open")) setMenu(false);
+  });
+
+  /* marquee: duplica para loop contínuo */
+  var track = document.getElementById("marqueeTrack");
+  if(track){
+    track.innerHTML += track.innerHTML;
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          track.parentElement.classList.toggle("paused", !en.isIntersecting);
+        });
+      }).observe(track.parentElement);
+    }
+  }
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* fluxo do hero: acende etapa a etapa */
+  var steps = document.querySelectorAll("#flow .flow-step");
+  if(steps.length){
+    if(reduced){
+      steps.forEach(function(s){ s.classList.add("active"); });
+    } else {
+      var idx = 0, flowTimer = null;
+      var cycle = function(){
+        steps.forEach(function(s, i){ s.classList.toggle("active", i === idx); });
+        idx = (idx + 1) % steps.length;
+      };
+      var startFlow = function(){ if(!flowTimer && !document.hidden){ cycle(); flowTimer = setInterval(cycle, 1900); } };
+      var stopFlow = function(){ if(flowTimer){ clearInterval(flowTimer); flowTimer = null; } };
+      if("IntersectionObserver" in window){
+        new IntersectionObserver(function(entries){
+          entries.forEach(function(en){ en.isIntersecting ? startFlow() : stopFlow(); });
+        }).observe(document.getElementById("flow"));
+      } else { startFlow(); }
+      document.addEventListener("visibilitychange", function(){
+        if(document.hidden) stopFlow();
+        else if(document.getElementById("flow").getBoundingClientRect().bottom > 0) startFlow();
+      });
+    }
+  }
+
+  /* tilt 3D discreto no console */
+  var consoleEl = document.getElementById("console");
+  if(consoleEl && !reduced && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    var wrap = consoleEl.parentElement;
+    var tiltTicking = false, lastMove = null;
+    wrap.addEventListener("mousemove", function(e){
+      lastMove = e;
+      if(!tiltTicking){
+        tiltTicking = true;
+        requestAnimationFrame(function(){
+          tiltTicking = false;
+          var r = wrap.getBoundingClientRect();
+          var x = (lastMove.clientX - r.left) / r.width - .5;
+          var y = (lastMove.clientY - r.top) / r.height - .5;
+          consoleEl.style.willChange = "transform";
+          consoleEl.style.transform = "rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg)";
+        });
+      }
+    });
+    wrap.addEventListener("mouseleave", function(){ consoleEl.style.transform = ""; consoleEl.style.willChange = ""; });
+  }
+
+  /* FAQ accordion */
+  document.querySelectorAll(".faq-item").forEach(function(item, i){
+    var btn = item.querySelector(".faq-q");
+    var panel = item.querySelector(".faq-a");
+    if(!panel.id) panel.id = "faq-panel-" + (i + 1);
+    btn.setAttribute("aria-controls", panel.id);
+    btn.addEventListener("click", function(){
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".faq-a").style.maxHeight = "0px";
+        other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if(!open){
+        item.classList.add("open");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  var faqResizeTimer;
+  window.addEventListener("resize", function(){
+    clearTimeout(faqResizeTimer);
+    faqResizeTimer = setTimeout(function(){
+      var openPanel = document.querySelector(".faq-item.open .faq-a");
+      if(openPanel) openPanel.style.maxHeight = openPanel.scrollHeight + "px";
+    }, 150);
+  });
+
+  /* ---------- simulação de atendimento IA ---------- */
+  var scenarios = {
+    orcamento: [
+      {from:"in",  text:"Oi! Vi o anúncio de vocês. Quanto custa pra fazer um site pra minha loja?", time:"14:02"},
+      {from:"out", text:"Oi! Que bom que chamou 👋 Consigo te passar o orçamento certinho. Me conta rapidinho: sua loja vende o quê, e você quer só apresentar a empresa ou vender online também?", time:"14:02"},
+      {from:"in",  text:"É loja de roupas. Queria mostrar as peças e a cliente pedir pelo WhatsApp mesmo", time:"14:03"},
+      {from:"out", text:"Perfeito — isso é um catálogo digital com pedido direto no seu WhatsApp. Já anotei tudo aqui e passei para o especialista com o seu contato. Ele te chama ainda hoje com a proposta completa, pode ser?", time:"14:03"},
+      {from:"in",  text:"Pode sim, obrigada!", time:"14:04"}
+    ],
+    agendamento: [
+      {from:"in",  text:"Boa noite, vocês têm horário amanhã de manhã?", time:"22:47"},
+      {from:"out", text:"Boa noite! Tenho sim: 9h ou 10h30. Qual fica melhor pra você?", time:"22:47"},
+      {from:"in",  text:"10h30", time:"22:48"},
+      {from:"out", text:"Reservado ✅ Amanhã às 10h30 no seu nome. Te mando um lembrete 1h antes. Se precisar remarcar, é só responder aqui.", time:"22:48"}
+    ],
+    pedido: [
+      {from:"in",  text:"Quero pedir um lanche pra entregar", time:"19:21"},
+      {from:"out", text:"Claro! Nosso cardápio está aqui 👇 É só escolher e montar o pedido. Quer que eu já te mostre os mais pedidos da casa?", time:"19:21"},
+      {from:"in",  text:"Manda! Quero 1 combo da casa sem cebola e uma coca lata", time:"19:22"},
+      {from:"out", text:"Anotado: 1 combo da casa (sem cebola) + 1 Coca lata. Me passa o endereço de entrega e a forma de pagamento que eu já confirmo o pedido na cozinha 🍔", time:"19:22"}
+    ]
+  };
+  var chatBody = document.getElementById("chatBody");
+  var chatTimers = [];
+  function clearTimers(){ chatTimers.forEach(clearTimeout); chatTimers = []; }
+  function playScenario(key){
+    if(!chatBody || !scenarios[key]) return;
+    clearTimers();
+    chatBody.innerHTML = "";
+    var typing = document.createElement("div");
+    typing.className = "typing";
+    typing.setAttribute("aria-hidden", "true");
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    var delay = 350;
+    scenarios[key].forEach(function(m){
+      if(m.from === "out" && !reduced){
+        chatTimers.push(setTimeout(function(){
+          chatBody.appendChild(typing);
+          typing.classList.add("show");
+        }, delay));
+        delay += 950;
+      }
+      chatTimers.push(setTimeout(function(){
+        typing.classList.remove("show");
+        if(typing.parentNode) typing.parentNode.removeChild(typing);
+        var el = document.createElement("div");
+        el.className = "msg " + m.from;
+        el.textContent = m.text;
+        var small = document.createElement("small");
+        small.textContent = m.time + (m.from === "out" ? " ✓✓" : "");
+        el.appendChild(small);
+        chatBody.appendChild(el);
+        requestAnimationFrame(function(){ el.classList.add("show"); });
+      }, delay));
+      delay += reduced ? 60 : 1250;
+    });
+  }
+  var scenarioBtns = document.querySelectorAll(".scenario");
+  scenarioBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      scenarioBtns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      playScenario(btn.getAttribute("data-scenario"));
+    });
+  });
+  /* ---------- canvas de partículas do hero ---------- */
+  var canvas = document.getElementById("heroCanvas");
+  if(canvas && canvas.getContext){
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, pts = [], raf = null, running = false, heroVisible = true;
+    var linkLines = window.matchMedia("(min-width:760px) and (hover:hover)").matches;
+    var mouse = {x:-9999, y:-9999};
+    function resize(){
+      var r = canvas.parentElement.getBoundingClientRect();
+      W = canvas.width = Math.floor(r.width);
+      H = canvas.height = Math.floor(r.height);
+      var count = Math.min(linkLines ? 64 : 36, Math.floor(W * H / 26000));
+      pts = [];
+      for(var i = 0; i < count; i++){
+        pts.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+          r: Math.random() * 1.8 + .6
+        });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for(var i = 0; i < pts.length; i++){
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+        var dxm = p.x - mouse.x, dym = p.y - mouse.y;
+        var dm2 = dxm * dxm + dym * dym;
+        if(dm2 < 16900 && dm2 > 0){ var dm = Math.sqrt(dm2); p.x += dxm / dm * .7; p.y += dym / dm * .7; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(191,255,0,.55)";
+        ctx.fill();
+        if(!linkLines) continue;
+        for(var j = i + 1; j < pts.length; j++){
+          var q = pts[j];
+          var dx = p.x - q.x, dy = p.y - q.y;
+          var d = dx * dx + dy * dy;
+          if(d < 16900){
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = "rgba(191,255,0," + (0.14 * (1 - d / 16900)) + ")";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      if(running) raf = requestAnimationFrame(draw);
+    }
+    resize();
+    if(reduced){
+      draw();
+    } else {
+      running = true;
+      draw();
+      var heroRect = null;
+      window.addEventListener("scroll", function(){ heroRect = null; }, {passive:true});
+      canvas.parentElement.addEventListener("mousemove", function(e){
+        if(!heroRect) heroRect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - heroRect.left; mouse.y = e.clientY - heroRect.top;
+      }, {passive:true});
+      document.addEventListener("visibilitychange", function(){
+        if(document.hidden){ running = false; if(raf) cancelAnimationFrame(raf); }
+        else if(heroVisible && !running){ running = true; draw(); }
+      });
+      canvas.parentElement.addEventListener("mouseleave", function(){ mouse.x = -9999; mouse.y = -9999; });
+      if("IntersectionObserver" in window){
+        new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            heroVisible = en.isIntersecting;
+            if(en.isIntersecting && !running && !document.hidden){ running = true; draw(); }
+            else if(!en.isIntersecting && running){ running = false; if(raf) cancelAnimationFrame(raf); }
+          });
+        }).observe(canvas);
+      }
+    }
+    var resizeTimer;
+    window.addEventListener("resize", function(){
+      heroRect = null;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){ resize(); if(reduced) draw(); }, 200);
+    });
+  }
+})();
+</script>
+</body>
+</html>
